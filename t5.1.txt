@@ -1,0 +1,27 @@
+USE mydb;
+
+DROP FUNCTION IF EXISTS division;
+
+DELIMITER //
+
+CREATE FUNCTION `division` (
+    num1 FLOAT,
+    num2 FLOAT
+) RETURNS FLOAT
+NO SQL
+DETERMINISTIC
+BEGIN
+    DECLARE result FLOAT;
+    
+    IF num2 = 0 THEN
+        RETURN NULL;
+    END IF;
+        
+    SET result = num1 / num2;
+    
+    RETURN result;
+END //
+
+DELIMITER ;
+
+SELECT mydb.division(2, 1) AS result;

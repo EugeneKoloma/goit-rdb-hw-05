@@ -1,0 +1,7 @@
+SELECT tod.order_id , AVG(tod.quantity) as average_quantity
+FROM (
+	SELECT *
+	FROM order_details od 
+	WHERE od.quantity > 10
+) as tod
+GROUP BY tod.order_id;
